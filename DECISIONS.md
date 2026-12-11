@@ -17,4 +17,4 @@ The user picker follows the FAQ. The API enforces role and rep ownership for the
 
 I left out email delivery, PDF export and production sign-in because the requested workflow finishes at recording an invoice locally. Credits, returns and discretionary overrides need an approval process that the supplied material does not define. A reviewer can document a discrepancy and purchasing can obtain corrected source data.
 
-**Time spent** was approximately 25 minutes on implementation, checks and packaging. The fresh-copy and browser checks ran on Linux. Native Windows and macOS runs remain unverified.
+The original build took about 25 minutes with Codex, including testing and packaging. The fresh-copy and browser checks ran on Linux. Native Windows and macOS runs remain unverified.
