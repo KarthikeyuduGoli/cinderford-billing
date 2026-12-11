@@ -1,0 +1,4 @@
+file_date,distributor,shipment_id,ship_line,po_number,po_line,mfr_part_shipped,qty,uom,ship_date,carrier,tracking
+2026-10-29,NorthPass,N-3398,1,PO-5515,2,ARM-D2,4,EA,2026-10-29,FedEx,773000003098
+2026-10-29,NorthPass,N-3399,1,PO-5518,4,WC-HD,5,EA,2026-10-29,FedEx,773000003099
+2026-10-29,NorthPass,N-3399,2,PO-5518,2,SSD-1T,4,EA,2026-10-29,FedEx,773000003099

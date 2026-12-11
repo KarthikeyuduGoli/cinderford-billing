@@ -1,0 +1,3 @@
+file_date,distributor,shipment_id,ship_line,po_number,po_line,mfr_part_shipped,qty,uom,ship_date,carrier,tracking
+2026-10-28,Harlow,H-778812,1,PO-5514,2,DK-USBC-G2,12,EA,2026-10-28,UPS,1Z9F42A0000002012
+2026-10-28,Harlow,H-778815,1,PO-5526,1,LT-CB14,20,EA,2026-10-28,UPS,1Z9F42A0000002015

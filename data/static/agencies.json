@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AG-01",
+    "name": "Ashgrove Water District",
+    "billing_contact": "Lee Park",
+    "billing_notes": "AP: ap@ashgrove.example. Net 30. Lee is out Fridays."
+  },
+  {
+    "id": "AG-02",
+    "name": "Granary Inspection Service",
+    "billing_contact": "Accounts Payable",
+    "billing_notes": "AP will not accept partial invoices. One invoice per order, once everything has shipped. Send to ap@granary.example"
+  },
+  {
+    "id": "AG-03",
+    "name": "Harbor Pilots Commission",
+    "billing_contact": "Rosa Delgado",
+    "billing_notes": "Send invoices to ap@harborpilots.example. Questions: Rosa, ext 214."
+  },
+  {
+    "id": "AG-04",
+    "name": "Tideline Records Office",
+    "billing_contact": "Sam Iyer",
+    "billing_notes": "Email only, they stopped taking paper invoices in 2025."
+  },
+  {
+    "id": "AG-05",
+    "name": "Mesa County Facilities",
+    "billing_contact": "Facilities Finance",
+    "billing_notes": ""
+  },
+  {
+    "id": "AG-06",
+    "name": "Pinecrest School District",
+    "billing_contact": "Maria Ortiz",
+    "billing_notes": "Billing contact changed 9/2026: m.ortiz@pinecrest.example"
+  },
+  {
+    "id": "AG-07",
+    "name": "Northern Range Survey Bureau",
+    "billing_contact": "Dale Whitcomb",
+    "billing_notes": "Main line 555-0142. Dale prefers email."
+  },
+  {
+    "id": "AG-08",
+    "name": "Redfield Public Library",
+    "billing_contact": "",
+    "billing_notes": ""
+  }
+]

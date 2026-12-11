@@ -1,0 +1,5 @@
+file_date,distributor,shipment_id,ship_line,po_number,po_line,mfr_part_shipped,qty,uom,ship_date,carrier,tracking
+2026-10-30,NorthPass,N-3404,1,PO-5522,2,HS-USB,8,EA,2026-10-30,FedEx,773000003104
+2026-10-30,NorthPass,N-3404,2,PO-5522,3,MS-ERG,8,EA,2026-10-30,FedEx,773000003104
+2026-10-30,NorthPass,N-3406,1,PO-5518,5,BAG-15,5,EA,2026-10-30,FedEx,773000003106
+2026-10-30,NorthPass,N-3406,2,PO-5518,6,MS-ERG,5,EA,2026-10-30,FedEx,773000003106

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "u-glen",
+    "name": "Glen Arditi",
+    "email": "glen@cinderford.example",
+    "role": "owner"
+  },
+  {
+    "id": "u-dana",
+    "name": "Dana Whitfield",
+    "email": "dana@cinderford.example",
+    "role": "accounts_receivable"
+  },
+  {
+    "id": "u-priya",
+    "name": "Priya Raman",
+    "email": "priya@cinderford.example",
+    "role": "purchasing"
+  },
+  {
+    "id": "u-marcus",
+    "name": "Marcus Obi",
+    "email": "marcus@cinderford.example",
+    "role": "sales_rep"
+  },
+  {
+    "id": "u-tessa",
+    "name": "Tessa Lund",
+    "email": "tessa@cinderford.example",
+    "role": "sales_rep"
+  },
+  {
+    "id": "u-ray",
+    "name": "Ray Okoro",
+    "email": "ray@cinderford.example",
+    "role": "sales_rep"
+  }
+]
