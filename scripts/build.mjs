@@ -13,4 +13,7 @@ await build({
 });
 await copyFile('client/index.html', 'dist/index.html');
 await copyFile('client/style.css', 'dist/style.css');
-await copyFile('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'dist/inter-latin.woff2');
+await copyFile(
+  'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  'dist/inter-latin.woff2'
+);

@@ -48,14 +48,24 @@ export function openLedger(file: string, catalog: Catalog): DatabaseSync {
     );
   `);
   transaction(db, () => {
-    const header = db.prepare('INSERT OR IGNORE INTO invoices(number,seq,so,date,issuer) VALUES (?,?,?,?,?)');
-    const item = db.prepare('INSERT OR IGNORE INTO invoice_items(invoice,line,sku,qty,price,amount) VALUES (?,?,?,?,?,?)');
+    const header = db.prepare(
+      'INSERT OR IGNORE INTO invoices(number,seq,so,date,issuer) VALUES (?,?,?,?,?)'
+    );
+    const item = db.prepare(
+      'INSERT OR IGNORE INTO invoice_items(invoice,line,sku,qty,price,amount) VALUES (?,?,?,?,?,?)'
+    );
     for (const r of catalog.history) {
-      const sale = catalog.sales.get(lineKey(r.so_number,r.so_line));
+      const sale = catalog.sales.get(lineKey(r.so_number, r.so_line));
       if (!sale || Number(r.qty) * cents(r.unit_price) !== cents(r.amount)) {
         throw new Error('Invalid historical invoice line: ' + r.invoice_no);
       }
-      header.run(r.invoice_no, Number(r.invoice_no.replace('INV-','')), r.so_number, r.invoice_date, 'Historical import');
+      header.run(
+        r.invoice_no,
+        Number(r.invoice_no.replace('INV-', '')),
+        r.so_number,
+        r.invoice_date,
+        'Historical import'
+      );
       item.run(r.invoice_no, sale.line, sale.sku, Number(r.qty), cents(r.unit_price), cents(r.amount));
     }
   });

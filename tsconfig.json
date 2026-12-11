@@ -12,5 +12,5 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "include": ["server", "client", "shared", "tests"]
+  "include": ["server", "client", "shared", "tests", "scripts/*.ts"]
 }

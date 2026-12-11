@@ -10,7 +10,8 @@
     "prestart": "npm ci --include=dev --no-audit --no-fund && npm run build",
     "start": "node server/main.ts",
     "build": "tsc --noEmit && node scripts/build.mjs",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "reconcile": "node scripts/reconcile.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.2.8",

@@ -1,5 +1,9 @@
 export type Role = 'owner' | 'accounts_receivable' | 'purchasing' | 'sales_rep';
-export interface User { id: string; name: string; role: Role }
+export interface User {
+  id: string;
+  name: string;
+  role: Role;
+}
 export type OrderStatus = 'Ready' | 'On hold' | 'Awaiting shipment' | 'Closed';
 export type ReceiptStatus = 'Accepted' | 'Duplicate' | 'Exception';
 
@@ -56,6 +60,7 @@ export interface OrderLine {
   ready: number;
   note: string;
   receipts: Receipt[];
+  purchaseRefs: string[];
 }
 export interface Order {
   so: string;
