@@ -72,16 +72,18 @@ export function createApp(options: { dataDir?: string; dbFile?: string } = {}) {
     const note = req.body?.note;
     if (typeof note !== 'string' || !note.trim() || note.trim().length > 500)
       throw new InputError(400, 'Enter a review note of 1 to 500 characters.');
-    const row = db
-      .prepare("SELECT id,reviewNote FROM receipts WHERE id=? AND status<>'Accepted'")
-      .get(req.params.id);
-    if (!row) throw new InputError(404, 'Exception not found.');
-    if (row.reviewNote) throw new InputError(409, 'This exception has already been reviewed.');
-    db.prepare('UPDATE receipts SET reviewNote=?, reviewer=? WHERE id=?').run(
-      note.trim(),
-      actor(req).name,
-      row.id
-    );
+    const updated = db
+      .prepare(
+        "UPDATE receipts SET reviewNote=?, reviewer=? WHERE id=? AND status<>'Accepted' AND reviewNote=''"
+      )
+      .run(note.trim(), actor(req).name, req.params.id);
+    if (!updated.changes) {
+      const exists = db
+        .prepare("SELECT id FROM receipts WHERE id=? AND status<>'Accepted'")
+        .get(req.params.id);
+      if (!exists) throw new InputError(404, 'Exception not found.');
+      throw new InputError(409, 'This exception has already been reviewed.');
+    }
     res.json({ saved: true });
   });
   app.use('/api', (_req, res) => res.status(404).json({ error: 'API route not found.' }));
@@ -96,18 +98,16 @@ export function createApp(options: { dataDir?: string; dbFile?: string } = {}) {
             ? 400
             : 500;
     if (status === 500) console.error(error);
-    res
-      .status(status)
-      .json({
-        error:
-          error instanceof InputError
-            ? error.message
-            : status === 413
-              ? 'File is too large.'
-              : status === 400
-                ? 'Invalid JSON.'
-                : 'Could not complete the request.'
-      });
+    res.status(status).json({
+      error:
+        error instanceof InputError
+          ? error.message
+          : status === 413
+            ? 'File is too large.'
+            : status === 400
+              ? 'Invalid JSON.'
+              : 'Could not complete the request.'
+    });
   };
   app.use(errors);
   return { app, db, catalog };

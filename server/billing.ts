@@ -156,8 +156,12 @@ export function reconcile(
         : 'No matched shipments yet.';
     }
     order.readyCents = order.invoiceItems.reduce((sum, i) => sum + i.amount, 0);
+    // A later delivery can have exactly the same quantity and price as the one just billed.
+    const evidence = order.lines
+      .filter((l) => !l.cancelled)
+      .map((l) => [l.line, l.billed, l.receipts.filter((r) => r.units > 0).map((r) => [r.id, r.units])]);
     order.quote = createHash('sha256')
-      .update(JSON.stringify([order.so, order.invoiceItems]))
+      .update(JSON.stringify([order.so, order.invoiceItems, evidence]))
       .digest('hex');
   }
   return [...orders.values()].sort((a, b) => a.so.localeCompare(b.so));
@@ -203,8 +207,9 @@ export function issueInvoice(
     }
     const order = reconcile(catalog, readReceipts(db), readInvoices(db), actor).find((o) => o.so === so);
     if (!order) throw new InputError(404, 'Order not found.');
-    if (!order.readyCents || order.quote !== quote)
-      throw new InputError(409, 'The available quantities changed. Refresh and review the order.');
+    if (!order.readyCents) throw new InputError(409, 'No quantities are billable on this order.');
+    if (order.quote !== quote)
+      throw new InputError(409, 'This invoice preview is out of date. Review the order again.');
     const seq = Number(db.prepare('SELECT coalesce(max(seq),0)+1 AS n FROM invoices').get()!.n);
     const number = 'INV-' + seq;
     const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Phoenix' }).format(new Date());

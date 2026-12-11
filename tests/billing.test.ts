@@ -111,7 +111,7 @@ test('Harbor Pilots invoice identifies the approved revision at the sales price'
 test('Granary gets one invoice once its six docks arrive', () => {
   const so = order('SO-2311');
   assert.equal(so.status, 'On hold');
-  assert.throws(() => issue(so.so, so.quote, 'hold-attempt'), /quantities changed/);
+  assert.throws(() => issue(so.so, so.quote, 'hold-attempt'), /No quantities are billable/);
   deliver(report(granaryDocks));
   const released = order(so.so);
   assert.equal(released.readyCents, 2146000);
@@ -179,14 +179,25 @@ test('stale previews fail and a lost invoice response can be retried', () => {
     number: first.number,
     reused: true
   });
-  assert.throws(() => issue(so.so, so.quote, 'different-click'), /quantities changed/);
+  assert.throws(() => issue(so.so, so.quote, 'different-click'), /No quantities are billable/);
   deliver(report('2026-11-02,NorthPass,N-REST,1,PO-5512,2,HS-USB,3,EA,2026-11-02,FedEx,REST-1'));
   const next = order(so.so);
   assert.equal(next.readyCents, 18300);
-  assert.throws(() => issue(so.so, so.quote, 'outdated-click'), /quantities changed/);
+  assert.throws(() => issue(so.so, so.quote, 'outdated-click'), /preview is out of date/);
   assert.throws(() => issue(so.so, next.quote, 'ashgrove-request-01'), /different invoice preview/);
   issue(so.so, next.quote, 'ashgrove-request-02');
   assert.equal(order(so.so).status, 'Closed');
+});
+
+test('a stale preview cannot invoice the next four laptops even when the dollar amount matches', () => {
+  const first = order('SO-2288');
+  issue(first.so, first.quote, 'first-four-laptops');
+  deliver(report('2026-11-02,Harlow,H-NEXT,1,PO-5516,1,LT-PRO15,4,EA,2026-11-02,UPS,NEXT-FOUR'));
+  const next = order(first.so);
+  assert.equal(next.readyCents, first.readyCents);
+  assert.notEqual(next.quote, first.quote);
+  assert.throws(() => issue(first.so, first.quote, 'older-open-tab'), /preview is out of date/);
+  assert.equal(issue(next.so, next.quote, 'next-four-laptops').reused, false);
 });
 
 test('a failed invoice item write leaves no half-issued invoice', () => {
