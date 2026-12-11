@@ -3,7 +3,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import type { Catalog, Sale } from './catalog.ts';
 import { InputError, lineKey } from './catalog.ts';
 import { transaction } from './db.ts';
-import { listBatches, readReceipts } from './imports.ts';
+import { listBatches, readReceipts, validDate } from './imports.ts';
 import type { Invoice, InvoiceItem, Order, OrderLine, Receipt, User, Workspace } from '../shared/types.ts';
 
 export function readInvoices(db: DatabaseSync): Invoice[] {
@@ -109,7 +109,7 @@ export function workspace(db: DatabaseSync, catalog: Catalog, user: User): Works
     orders, invoices: invoices.filter(i => visible.has(i.so)),
     batches: rep ? [] : listBatches(db),
     issues: rep ? [] : receipts.filter(r => r.status !== 'Accepted').reverse(),
-    lastReport: visibleReceipts.reduce((last,r) => r.fileDate > last && /^\d{4}-\d{2}-\d{2}$/.test(r.fileDate) ? r.fileDate : last, '')
+    lastReport: visibleReceipts.reduce((last,r) => r.fileDate > last && validDate(r.fileDate) ? r.fileDate : last, '')
   };
 }
 

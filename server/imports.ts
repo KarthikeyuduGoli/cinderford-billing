@@ -13,7 +13,7 @@ type Finding = { status: ReceiptStatus; units: number; reason: string; detail: s
 const exclude = (reason: string, detail: string): Finding => ({ status: 'Exception', units: 0, reason, detail });
 const repeated = (reason: string, detail: string): Finding => ({ status: 'Duplicate', units: 0, reason, detail });
 
-function validDate(value: string): boolean {
+export function validDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + 'T00:00:00Z');
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0,10) === value;
@@ -82,8 +82,8 @@ function record(db: DatabaseSync, catalog: Catalog, batchId: number, r: CsvRow, 
   } else {
     const replay = r.tracking && r.carrier && validDate(r.ship_date) ? db.prepare(`
       SELECT shipment, name FROM receipts JOIN batches ON batches.id=receipts.batchId
-      WHERE fingerprint=? AND shipment<>? AND batchId<>? ORDER BY receipts.id LIMIT 1
-    `).get(fingerprint, r.shipment_id, batchId) : undefined;
+      WHERE fingerprint=? AND shipment<>? ORDER BY receipts.id LIMIT 1
+    `).get(fingerprint, r.shipment_id) : undefined;
     finding = replay
       ? repeated('Probable resend', 'Matches ' + replay.shipment + ' in ' + replay.name + ' on PO line, part, quantity, unit, ship date, carrier and tracking.')
       : validate(r, po, sale, db);
