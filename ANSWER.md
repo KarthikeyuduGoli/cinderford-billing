@@ -1,17 +1,19 @@
-# Monday billing
+# Monday Billing
 
 Glen,
 
-We can invoice **$48,467 across 10 orders** as of 8 a.m. Arizona time on November 2. Dana’s sheet adds to $52,340, so it is **$3,873 high**. Four orders account for the difference.
+As of 8 AM Arizona time on November 2, the total billable amount is **$48,467 across 10 orders**. Dana's sheet shows $52,340, with a difference of $3,873.
 
-| Order | Dana’s sheet | Billable | Change | What happened |
+| Order | Dana's total | Billable | Difference | Reason |
 |---|---:|---:|---:|---|
-| SO-2314 · Tideline | $17,404 | $11,284 | −$6,120 | Harlow reported the same 12 docks twice. H-778812 and H-778819 share PO-5514 line 2, the Oct 28 ship date and UPS tracking ending in 2012. Bill 12 docks, four laptops and four bags. |
-| SO-2307 · Mesa | $2,550 | $0 | −$2,550 | Five docks shipped on Oct 27, after Mesa cancelled line 4 on Oct 21. The other three lines were already on INV-1185. |
-| SO-2299 · Harbor Pilots | $3,123 | $6,858 | +$3,735 | The agency approved the rev B monitors. NorthPass shipped nine on N-3377. Add nine at $415 and show VX-27Q-B on the invoice so receiving can match it. |
-| SO-2302 · Redfield | $1,958 | $3,020 | +$1,062 | H-778821 lists 20 boxes. The PO part CBL-C6-7-BX10 identifies ten cables per box. Redfield ordered 200 individual cables at $5.90. The cable line is $1,180. |
-| **Total for all 24 orders** | **$52,340** | **$48,467** | **−$3,873** | The other 20 order balances agree. |
+| SO-2314 – Tideline | $17,404 | $11,284 | -$6,120 | Duplicate shipment of 12 docks. |
+| SO-2307 – Mesa | $2,550 | $0 | -$2,550 | Docks shipped after cancellation. Remaining lines already invoiced. |
+| SO-2299 – Harbor Pilots | $3,123 | $6,858 | +$3,735 | Approved rev B monitors included. |
+| SO-2302 – Redfield | $1,958 | $3,020 | +$1,062 | 20 boxes converted to 200 cables. |
+| **Total (24 orders)** | **$52,340** | **$48,467** | **-$3,873** | |
 
-Dana was right to hold Granary. Forty Chromebooks worth $18,400 have shipped, including one 20-unit delivery repeated during the Harlow outage. Six docks are still outstanding. Once those arrive, the agency can receive its single **$21,460** invoice.
+The remaining 20 order balances match Dana's sheet.
 
-The source records for the two judgment calls are [Priya’s monitor approval email](inbox/2026-10-23_priya-to-dana.md), [her Harlow outage note](inbox/2026-10-28_priya-to-dana.md) and [the agency billing instructions](data/static/agencies.json).
+Granary is on hold since six docks are still pending. Once received, a single invoice of $21,460 can be raised.
+
+References: Priya's October 23 and October 28 emails and the agency billing instructions in `agencies.json`.

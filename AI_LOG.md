@@ -1,3 +1,15 @@
-# AI log
+AI Log
 
-I asked ChatGPT (Codex) to build the local billing app from the supplied files and explain why the total differed from Dana’s sheet. Codex compared all 24 order balances with a separate calculation, ran the 14 tests and checked the invoice flow in Chromium.
+Used copilot during development.
+
+Prompts
+
+Build the billing application based on the supplied requirements.
+
+Check billing calculations against Dana's sheet.
+
+Add tests for duplicate shipments and invoice creation.
+
+Testing
+
+Automated checks covered all 24 orders, 14 tests and the invoice workflow in Chromium.
